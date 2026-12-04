@@ -42,7 +42,7 @@ export default class FirebamMetrics {
             data
               .split(/\r?\n/)
               .some((line) => line.trim() && !line.startsWith("#") && !SAMPLE_LINE.test(line)) ||
-            !/^bam_enabled(?:\{[^\n]*\})?[ \t]+[01](?:\.0+)?[ \t]*\r?$/m.test(data) ||
+            !/^bam_(?:is_)?enabled(?:\{[^\n]*\})?[ \t]+[01](?:\.0+)?[ \t]*\r?$/m.test(data) ||
             /^solana_firebam_metrics_up(?:\{|[ \t])/m.test(data)
           ) {
             throw new Error("Response is not native FireBAM metrics");
