@@ -37,6 +37,13 @@ export default class Canopy extends TargetAbstract {
     name: `${this.metricPrefix}_gov_proposals_count`,
     help: "Gov voting period proposals count",
   });
+  protected readonly missedBlocksGauge = new Gauge({
+    name: `${this.metricPrefix}_validator_missed_blocks`,
+    help:
+      "Blocks the validator did not sign in the current non-sign window " +
+      "(non-signers counter; resets when the window resets)",
+    labelNames: ["validator"],
+  });
 
   public constructor(
     protected readonly existMetrics: string,
@@ -51,6 +58,7 @@ export default class Canopy extends TargetAbstract {
     this.registry.registerMetric(this.rivalsPowerGauge);
     this.registry.registerMetric(this.maxValidatorGauge);
     this.registry.registerMetric(this.proposalsGauge);
+    this.registry.registerMetric(this.missedBlocksGauge);
   }
 
   public async makeMetrics(): Promise<string> {
@@ -61,6 +69,7 @@ export default class Canopy extends TargetAbstract {
         this.updateRank(this.validator),
         this.updateMaxValidator(),
         this.updateProposalsCount(),
+        this.updateMissedBlocks(this.validator),
       ]);
       customMetrics = await this.registry.metrics();
     } catch (e) {
@@ -212,6 +221,32 @@ export default class Canopy extends TargetAbstract {
     } catch (e) {
       console.error("updateProposalsCount", e);
       this.proposalsGauge.set(0);
+    }
+  }
+
+  // Missed-block counter of the validator from the non-signers list. A validator
+  // that is not in the list has missed nothing in the current window. On a failed
+  // request the last value is kept: writing 0 and then the real count again would
+  // look like a counter reset to rate()/increase().
+  protected async updateMissedBlocks(validator: string): Promise<void> {
+    const normalized = (validator || "").toLowerCase().replace(/^0x/, "");
+    if (!normalized) return;
+    try {
+      const res = await axios.post(`${this.apiUrl}/v1/query/non-signers`, {});
+      const list: any[] = Array.isArray(res.data)
+        ? res.data
+        : Array.isArray(res.data?.results)
+          ? res.data.results
+          : [];
+      const me = list.find(
+        (x) =>
+          String(x?.address || "")
+            .toLowerCase()
+            .replace(/^0x/, "") === normalized,
+      );
+      this.missedBlocksGauge.labels(validator).set(Number(me?.counter ?? 0));
+    } catch (e) {
+      console.error("updateMissedBlocks", validator, e);
     }
   }
 }
