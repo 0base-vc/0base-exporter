@@ -254,3 +254,9 @@ below -0.000000001 for five minutes). Missing data is unavailable, not a zero
 margin, and query errors must not become a bid-shortfall alert. When deploying
 the exporter and dashboard separately, pause the bid alert until fresh live
 metrics have been verified, then resume evaluation.
+
+## Mersennet testnet
+
+`CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
+
+Reads the local EVM JSON-RPC endpoint in one batch. The `mersennet_` gauges report RPC availability, block height, peer count, active-set membership, bench status and per-epoch missed and proposed slots for the identity returned by the node. Missing validator fields are omitted. Set `METRICS_ADDRESS` to the local IP where the exporter should listen, especially on a host-network deployment.

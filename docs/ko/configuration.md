@@ -227,3 +227,9 @@ bid 지표를 제거하고 availability를 0으로 표시합니다. 발표된 �
 경고합니다. 데이터 없음은 margin 0이 아니며 조회 오류를 bid 부족으로 알리면 안 됩니다.
 exporter와 대시보드를 별도로 배포할 때는 새 실시간 지표를 확인할 때까지 bid 알림을
 일시정지하고, 정상 수집을 확인한 뒤 재개하세요.
+
+## Mersennet 테스트넷
+
+`CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
+
+로컬 EVM JSON-RPC에 배치 요청을 보낸다. `mersennet_` 지표로 RPC 상태, 높이, 피어 수, 노드 신원의 활성 세트 포함 여부, bench 상태와 epoch별 누락·제안 수를 확인한다. 응답에 없는 검증인 지표는 생략한다. 호스트 네트워크에서는 `METRICS_ADDRESS`에 수집기가 수신할 로컬 IP를 지정한다.

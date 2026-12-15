@@ -20,6 +20,7 @@ import Terra from "../availables/terra";
 import InitiaTestnet from "../availables/testnet/initia";
 import MitosisTestnet from "../availables/testnet/mitosis";
 import MonadTestnet from "../availables/testnet/monad";
+import Mersennet from "../availables/testnet/mersennet";
 import PushTestnet from "../availables/testnet/push";
 import RitualTestnet from "../availables/testnet/ritual";
 import SolanaTestnet from "../availables/testnet/solana";
@@ -435,6 +436,15 @@ export const CHAIN_PROFILES: ChainProfile[] = [
     requiredEnv: ["API_URL", "COLLECTOR_ADDRESSES", "COLLECTOR_VALIDATOR"],
     optionalEnv: ["EXISTING_METRICS_URL", "DECIMAL_PLACES", "RPC_URL"],
     factory: createFactory(InitiaTestnet),
+  },
+  {
+    id: "mersennet-testnet",
+    family: "evm",
+    description: "Mersennet public testnet collector",
+    aliases: ["testnet/mersennet"],
+    legacyModulePaths: ["./availables/testnet/mersennet.ts", "./availables/testnet/mersennet.cjs"],
+    requiredEnv: ["API_URL"],
+    factory: ({ config }) => new Mersennet(config.apiUrl),
   },
   {
     id: "push-testnet",

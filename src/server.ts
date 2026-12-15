@@ -32,12 +32,16 @@ export default class Server {
     });
   }
 
-  public async start(port: number | string): Promise<{ server: http.Server; port: string }> {
+  public async start(
+    port: number | string,
+    host?: string,
+  ): Promise<{ server: http.Server; port: string }> {
     await this.setup();
     await this.deps.collector.start();
 
     return new Promise((resolve, reject) => {
-      const server = this.app.listen(port);
+      const server =
+        host === undefined ? this.app.listen(port) : this.app.listen(Number(port), host);
       this.server = server;
 
       const onError = (error: Error) => {
