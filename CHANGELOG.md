@@ -10,6 +10,9 @@ The format follows Keep a Changelog and this repository uses Semantic Versioning
 
 ### Added
 
+- Canopy mainnet `canopy_validator_missed_blocks{validator}`: the validator's
+  non-signers counter for the current non-sign window, for missed-block rate alerts.
+
 - IceRoot testnet relay health, sync, tip, target and finalized height metrics.
 
 - Pharos mainnet validator owner unclaimed rewards and commission-rate metrics.
