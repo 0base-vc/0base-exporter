@@ -233,3 +233,9 @@ exporter와 대시보드를 별도로 배포할 때는 새 실시간 지표를 �
 `CHAIN=iceroot-testnet`, `API_URL=http://127.0.0.1:17669`.
 
 Heartwood relay의 `POST /api/network/status`에서 체인 ID와 genesis 해시를 확인한다. `iceroot_relay_` 지표는 RPC 상태, 동기화 여부, 현재·목표·확정 높이를 제공한다. 확인에 실패하면 `iceroot_relay_rpc_up 0`만 반환한다.
+
+## Mersennet 테스트넷
+
+`CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
+
+로컬 EVM JSON-RPC에 배치 요청을 보낸다. `mersennet_` 지표로 RPC 상태, 높이, 피어 수, 노드 신원의 활성 세트 포함 여부, bench 상태와 epoch별 누락·제안 수를 확인한다. 응답에 없는 검증인 지표는 생략한다. 호스트 네트워크에서는 `METRICS_ADDRESS`에 수집기가 수신할 로컬 IP를 지정한다.

@@ -1,4 +1,5 @@
 import { enablePromClientGaugeTiming } from "../lib/prom-perf";
+import { isIP } from "node:net";
 import Server from "../server";
 import { loadRuntimeConfig } from "./config";
 import {
@@ -27,5 +28,8 @@ export async function bootstrap() {
   const collector = createCollector({ config, logger });
   const server = new Server({ collector, logger });
 
-  return server.start(config.port);
+  const host = config.env.METRICS_ADDRESS?.trim();
+  if (host !== undefined && !isIP(host))
+    throw new Error("METRICS_ADDRESS must be a local IP address");
+  return server.start(config.port, host);
 }

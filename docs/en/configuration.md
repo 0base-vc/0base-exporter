@@ -260,3 +260,9 @@ metrics have been verified, then resume evaluation.
 `CHAIN=iceroot-testnet`, `API_URL=http://127.0.0.1:17669`.
 
 Reads Heartwood relay status via `POST /api/network/status` and checks the testnet chain ID and genesis hash. The `iceroot_relay_` gauges report RPC availability, sync, current and target heights, and finalized height. A failed check reports only `iceroot_relay_rpc_up 0`.
+
+## Mersennet testnet
+
+`CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
+
+Reads the local EVM JSON-RPC endpoint in one batch. The `mersennet_` gauges report RPC availability, block height, peer count, active-set membership, bench status and per-epoch missed and proposed slots for the identity returned by the node. Missing validator fields are omitted. Set `METRICS_ADDRESS` to the local IP where the exporter should listen, especially on a host-network deployment.

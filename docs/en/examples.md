@@ -123,3 +123,9 @@ See [Limonata configuration](./configuration.md#limonata-testnet) and `examples/
 ```sh
 CHAIN=iceroot-testnet API_URL=http://127.0.0.1:17669 npm start
 ```
+
+## Mersennet testnet
+
+```sh
+CHAIN=mersennet-testnet API_URL=http://127.0.0.1:8545 npm start
+```
