@@ -3,6 +3,7 @@ import AtomOne from "../availables/atomone";
 import Canopy from "../availables/canopy";
 import Berachain from "../availables/berachain";
 import Pharos from "../availables/pharos";
+import IceRoot from "../availables/testnet/iceroot";
 import Hashkinetics from "../availables/testnet/hashkinetics";
 import Gnoland from "../availables/gnoland";
 import { createRequire } from "module";
@@ -182,6 +183,15 @@ export const CHAIN_PROFILES: ChainProfile[] = [
     requiredEnv: ["API_URL", "RPC_URL", "COLLECTOR_ADDRESSES", "COLLECTOR_VALIDATOR"],
     optionalEnv: ["EXISTING_METRICS_URL"],
     factory: createFactory(Limonata),
+  },
+  {
+    id: "iceroot-testnet",
+    family: "hybrid",
+    description: "IceRoot public testnet collector",
+    aliases: ["testnet/iceroot"],
+    legacyModulePaths: ["./availables/testnet/iceroot.ts", "./availables/testnet/iceroot.cjs"],
+    requiredEnv: ["API_URL"],
+    factory: ({ config }) => new IceRoot(config.apiUrl),
   },
   {
     id: "hashkinetics-testnet",
