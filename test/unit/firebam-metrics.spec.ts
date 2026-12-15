@@ -25,10 +25,13 @@ describe("FireBAM native metrics", () => {
     expect(mockedAxios.get).not.toHaveBeenCalled();
   });
 
-  it("preserves native names, labels, types and values without renaming counters", async () => {
-    mockedAxios.get.mockResolvedValue({ data: nativeMetrics });
+  it.each([
+    ["legacy", nativeMetrics],
+    ["v26.11", nativeMetrics.replace(/bam_enabled/g, "bam_is_enabled")],
+  ])("preserves %s native names, labels, types and values", async (_version, metrics) => {
+    mockedAxios.get.mockResolvedValue({ data: metrics });
     const result = await new FirebamMetrics(url).collect();
-    expect(result).toContain(nativeMetrics);
+    expect(result).toContain(metrics);
     expect(result).toContain("solana_firebam_metrics_up 1\n");
     expect(mockedAxios.get).toHaveBeenCalledWith(url, { timeout: 4000 });
   });
