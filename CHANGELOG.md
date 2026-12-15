@@ -10,6 +10,8 @@ The format follows Keep a Changelog and this repository uses Semantic Versioning
 
 ### Added
 
+- IceRoot testnet relay health, sync, tip, target and finalized height metrics.
+
 - Pharos mainnet validator owner unclaimed rewards and commission-rate metrics.
 
 - Live PSR auction bid, minimum bid, margin, epoch, timestamp and availability

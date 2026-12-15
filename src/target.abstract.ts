@@ -142,7 +142,7 @@ export default abstract class TargetAbstract {
    */
   protected async postFresh(
     url: string,
-    data: { method: string; params?: unknown[] },
+    data: Record<string, unknown>,
     process: (response: { data: any }) => any,
     timeoutMs: number,
   ) {

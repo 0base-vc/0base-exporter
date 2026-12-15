@@ -118,6 +118,12 @@ See [Limonata configuration](./configuration.md#limonata-테스트넷) and `exam
 
 [환경 예시](../../examples/env/hashkinetics-testnet.env)와 [설정 및 지표 의미](./configuration.md#hashkinetics-테스트넷)를 참고한다.
 
+## IceRoot 테스트넷
+
+```sh
+CHAIN=iceroot-testnet API_URL=http://127.0.0.1:17669 npm start
+```
+
 ## Mersennet 테스트넷
 
 ```sh

@@ -118,6 +118,12 @@ See [Limonata configuration](./configuration.md#limonata-testnet) and `examples/
 
 [Environment example](../../examples/env/hashkinetics-testnet.env). See [configuration and metric semantics](./configuration.md#hashkinetics-testnet).
 
+## IceRoot testnet
+
+```sh
+CHAIN=iceroot-testnet API_URL=http://127.0.0.1:17669 npm start
+```
+
 ## Mersennet testnet
 
 ```sh

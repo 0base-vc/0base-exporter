@@ -228,6 +228,12 @@ bid 지표를 제거하고 availability를 0으로 표시합니다. 발표된 �
 exporter와 대시보드를 별도로 배포할 때는 새 실시간 지표를 확인할 때까지 bid 알림을
 일시정지하고, 정상 수집을 확인한 뒤 재개하세요.
 
+## IceRoot 테스트넷
+
+`CHAIN=iceroot-testnet`, `API_URL=http://127.0.0.1:17669`.
+
+Heartwood relay의 `POST /api/network/status`에서 체인 ID와 genesis 해시를 확인한다. `iceroot_relay_` 지표는 RPC 상태, 동기화 여부, 현재·목표·확정 높이를 제공한다. 확인에 실패하면 `iceroot_relay_rpc_up 0`만 반환한다.
+
 ## Mersennet 테스트넷
 
 `CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
