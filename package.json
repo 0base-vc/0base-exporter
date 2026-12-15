@@ -126,7 +126,7 @@
       "markdown-it": "14.2.0"
     },
     "follow-redirects": "1.16.3",
-    "ws": "8.21.0",
+    "ws": "8.23.2",
     "@typescript-eslint/typescript-estree": {
       "brace-expansion": "5.0.9"
     }

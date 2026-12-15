@@ -254,3 +254,9 @@ below -0.000000001 for five minutes). Missing data is unavailable, not a zero
 margin, and query errors must not become a bid-shortfall alert. When deploying
 the exporter and dashboard separately, pause the bid alert until fresh live
 metrics have been verified, then resume evaluation.
+
+## IceRoot testnet
+
+`CHAIN=iceroot-testnet`, `API_URL=http://127.0.0.1:17669`.
+
+Reads Heartwood relay status via `POST /api/network/status` and checks the testnet chain ID and genesis hash. The `iceroot_relay_` gauges report RPC availability, sync, current and target heights, and finalized height. A failed check reports only `iceroot_relay_rpc_up 0`.
