@@ -47,15 +47,12 @@ export default class Mersennet extends TargetAbstract {
       }
       const identity = record(replies.get(3)).identity;
       const { activeSet, validators } = record(replies.get(4));
-      if (
-        typeof identity === "string" &&
-        identity &&
-        Array.isArray(activeSet) &&
-        activeSet.every((address) => typeof address === "string")
-      ) {
+      if (typeof identity === "string" && identity) {
         const matches = (address: unknown) =>
           typeof address === "string" && address.toLowerCase() === identity.toLowerCase();
-        gauges.validator_active = Number(activeSet.some(matches));
+        if (Array.isArray(activeSet) && activeSet.every((address) => typeof address === "string")) {
+          gauges.validator_active = Number(activeSet.some(matches));
+        }
         const validator = Array.isArray(validators)
           ? record(validators.find((row) => matches(record(row).identity)))
           : {};

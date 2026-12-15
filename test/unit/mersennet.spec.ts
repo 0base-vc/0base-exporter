@@ -55,6 +55,16 @@ it("resolves unordered batch results and distinguishes a benched but active vali
   ]);
 });
 
+it("keeps the matching validator's metrics when activeSet is unavailable", async () => {
+  const partial = [...results.slice(0, 4), { validators: [validator] }];
+  jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(reply(partial));
+  const metrics = await collector.makeMetrics();
+  expect(metrics).not.toContain("mersennet_validator_active");
+  expect(metrics).toContain("mersennet_validator_benched 1");
+  expect(metrics).toContain("mersennet_validator_missed_slots 3");
+  expect(metrics).toContain("mersennet_validator_proposed_slots 13");
+});
+
 it("omits unavailable validator fields and rejects wrong or unavailable RPCs", async () => {
   const fetch = jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(reply(results.slice(0, 4)));
   expect(await collector.makeMetrics()).not.toContain("mersennet_validator_");
