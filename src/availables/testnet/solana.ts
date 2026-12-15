@@ -296,50 +296,36 @@ export default class Solana extends TargetAbstract {
     });
   }
 
-  private async getCurrentEpochNumber(): Promise<number | null> {
-    try {
-      const epoch = await this.postWithCache(
-        this.rpcApiUrl,
-        { method: "getEpochInfo" },
-        (response) => {
-          return Number(response.data?.result?.epoch ?? NaN);
-        },
-      );
-      return Number.isFinite(epoch) ? epoch : null;
-    } catch (e) {
-      console.error("getCurrentEpochNumber", e);
-      return null;
-    }
-  }
-
   private async updateValidatorReleaseVersions(): Promise<void> {
+    const identities = new Set(this.toUniqueList(this.identities));
+    if (identities.size === 0) return;
+
     try {
-      this.validatorReleaseVersionGauge.reset();
-      const epoch = await this.getCurrentEpochNumber();
-      if (epoch == null) return;
-      const targetEpoch = epoch - 1;
-      if (targetEpoch < 0) return;
-      const identityAccounts = this.toUniqueList(this.identities);
-      await Promise.all(
-        identityAccounts.map(async (identity) => {
-          try {
-            const url = `https://api.solana.org/api/validators/details?pk=${encodeURIComponent(identity)}&epoch=${encodeURIComponent(String(targetEpoch))}`;
-            const data = await this.getWithCache(
-              url,
-              (response: { data: any }) => response.data,
-              60000,
-            );
-            const releaseVersion: string = String(data?.stats?.release_version ?? "");
-            if (releaseVersion) {
-              this.validatorReleaseVersionGauge.labels(identity, releaseVersion).set(1);
-            }
-          } catch (inner) {
-            console.error(`updateValidatorReleaseVersions ${identity}`, inner);
+      const nodes: { pubkey: string; version?: string | null }[] = await this.postFresh(
+        this.rpcUrl || this.apiUrl,
+        { method: "getClusterNodes" },
+        (response) => {
+          if (!Array.isArray(response.data?.result)) {
+            throw new Error("getClusterNodes returned no node list");
           }
-        }),
+          return response.data.result;
+        },
+        4000,
       );
-    } catch (e) {
-      console.error("updateValidatorReleaseVersions", e);
+
+      this.validatorReleaseVersionGauge.reset();
+      for (const { pubkey, version } of nodes) {
+        if (identities.has(pubkey) && typeof version === "string" && version) {
+          this.validatorReleaseVersionGauge.labels(pubkey, version).set(1);
+          identities.delete(pubkey);
+        }
+      }
+    } catch (error) {
+      this.validatorReleaseVersionGauge.reset();
+      console.error(
+        "updateValidatorReleaseVersions",
+        error instanceof Error ? error.message : "Unknown error",
+      );
     }
   }
 
