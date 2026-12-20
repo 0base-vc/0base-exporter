@@ -3,6 +3,7 @@ import AtomOne from "../availables/atomone";
 import Canopy from "../availables/canopy";
 import Berachain from "../availables/berachain";
 import Pharos from "../availables/pharos";
+import Flop from "../availables/testnet/flop";
 import IceRoot from "../availables/testnet/iceroot";
 import Hashkinetics from "../availables/testnet/hashkinetics";
 import Gnoland from "../availables/gnoland";
@@ -184,6 +185,15 @@ export const CHAIN_PROFILES: ChainProfile[] = [
     requiredEnv: ["API_URL", "RPC_URL", "COLLECTOR_ADDRESSES", "COLLECTOR_VALIDATOR"],
     optionalEnv: ["EXISTING_METRICS_URL"],
     factory: createFactory(Limonata),
+  },
+  {
+    id: "flop-testnet",
+    family: "hybrid",
+    description: "FLOP testnet finalized validator and DA health",
+    aliases: [],
+    legacyModulePaths: [],
+    requiredEnv: ["API_URL", "RPC_URL", "COLLECTOR_VALIDATOR"],
+    factory: ({ config }) => new Flop(config.apiUrl, config.rpcUrl, config.collectorValidator),
   },
   {
     id: "iceroot-testnet",

@@ -239,3 +239,9 @@ Heartwood relay의 `POST /api/network/status`에서 체인 ID와 genesis 해시�
 `CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
 
 로컬 EVM JSON-RPC에 배치 요청을 보낸다. `mersennet_` 지표로 RPC 상태, 높이, 피어 수, 노드 신원의 활성 세트 포함 여부, bench 상태와 epoch별 누락·제안 수를 확인한다. 응답에 없는 검증인 지표는 생략한다. 호스트 네트워크에서는 `METRICS_ADDRESS`에 수집기가 수신할 로컬 IP를 지정한다.
+
+## FLOP 테스트넷
+
+`CHAIN=flop-testnet`, `RPC_URL`(로컬 Substrate HTTP RPC), `API_URL`(비공개 DA worker 기본 주소), `VALIDATOR`(네트워크 SS58 계정)를 사용한다. 이 수집기에는 선택 의존성 `@polkadot/api@17.0.2`가 필요하다. 개발 의존성을 포함한 소스 빌드에는 이미 들어 있다.
+
+테스트넷 genesis를 확인하고 같은 확정 블록에서 활성 명단, 대기열, 현재·다음 세션, 세션 키와 스폰서 지분(FLOP, 소수점 18자리)을 조회한다. 명단 포함 여부만으로 실제 서명 여부를 판단할 수 없다. 노드, 상태 조회, DA 장애를 `flop_rpc_up`, `flop_validator_state_up`, `flop_da_up`으로 구분하며 실패한 항목의 값은 생략한다. DA worker의 `/health`와 외부 포트 연결은 별도로 확인한다.

@@ -129,3 +129,9 @@ CHAIN=iceroot-testnet API_URL=http://127.0.0.1:17669 npm start
 ```sh
 CHAIN=mersennet-testnet API_URL=http://127.0.0.1:8545 npm start
 ```
+
+## FLOP testnet
+
+```sh
+CHAIN=flop-testnet RPC_URL=http://127.0.0.1:9944 API_URL=http://127.0.0.1:7000 VALIDATOR="$SS58_ACCOUNT" npm start
+```

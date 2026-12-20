@@ -26,6 +26,7 @@
 | `mitosis-testnet`      | Hybrid | `./availables/testnet/mitosis.ts`      |
 | `story-testnet`        | EVM    | `./availables/testnet/story.ts`        |
 | `ritual-testnet`       | Hybrid | `./availables/testnet/ritual.ts`       |
+| `flop-testnet`         | Hybrid | —                                      |
 | `iceroot-testnet`      | Hybrid | `./availables/testnet/iceroot.cjs`     |
 | `hashkinetics-testnet` | Hybrid | `./availables/testnet/hashkinetics.ts` |
 | `canopy`               | Hybrid | `./availables/canopy.ts`               |

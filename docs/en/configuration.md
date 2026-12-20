@@ -266,3 +266,9 @@ Reads Heartwood relay status via `POST /api/network/status` and checks the testn
 `CHAIN=mersennet-testnet`, `API_URL=http://127.0.0.1:8545`.
 
 Reads the local EVM JSON-RPC endpoint in one batch. The `mersennet_` gauges report RPC availability, block height, peer count, active-set membership, bench status and per-epoch missed and proposed slots for the identity returned by the node. Missing validator fields are omitted. Set `METRICS_ADDRESS` to the local IP where the exporter should listen, especially on a host-network deployment.
+
+## FLOP testnet
+
+Set `CHAIN=flop-testnet`, `RPC_URL` (local HTTP Substrate RPC), `API_URL` (private DA worker base URL) and `VALIDATOR` (network SS58 account). Install the optional peer `@polkadot/api@17.0.2` for this collector. Source builds with dev dependencies already include it.
+
+The collector checks the testnet genesis and reads membership, session keys and sponsored stake (FLOP, 18 decimals) at one finalized hash. Active roster, queue, current session and next session are separate gauges. Membership does not prove signing. `flop_rpc_up`, `flop_validator_state_up` and `flop_da_up` distinguish node, storage and worker failures. Missing samples are omitted. The DA worker's `/health` does not test public ingress.
