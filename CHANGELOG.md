@@ -10,6 +10,8 @@ The format follows Keep a Changelog and this repository uses Semantic Versioning
 
 ### Added
 
+- FLOP testnet node, DA health and finalized validator membership metrics.
+
 - Canopy mainnet `canopy_validator_missed_blocks{validator}`: the validator's
   non-signers counter for the current non-sign window, for missed-block rate alerts.
 

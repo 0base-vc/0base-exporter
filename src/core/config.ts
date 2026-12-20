@@ -123,7 +123,9 @@ export function loadRuntimeConfig(env: NodeJS.ProcessEnv = process.env): Runtime
     apiUrl: env.API_URL?.trim() ?? "",
     rpcUrl:
       env.RPC_URL?.trim() ??
-      (profile?.family === "solana" || profile?.id === "hashkinetics-testnet"
+      (profile?.family === "solana" ||
+      profile?.id === "hashkinetics-testnet" ||
+      profile?.id === "flop-testnet"
         ? ""
         : DEFAULT_RPC_URL),
     existingMetricsUrl: env.EXISTING_METRICS_URL?.trim() ?? "",
